@@ -1,0 +1,21 @@
+<nav class="menu" *ngIf="showMenu()">
+
+  <div class="user-info">
+    <span class="user-label">usuario:</span>
+    <span class="user-name">{{ getUsuario() }}</span>
+  </div>
+
+<a routerLink="/dashboard">Inicio</a>
+
+<a routerLink="/entradas">Registro de Entradas</a>
+
+<a routerLink="/salidas">Registro de Salidas</a>
+
+<a routerLink="/estadisticas">Estadísticas</a>
+
+  <button class="logout-btn" (click)="logout()">
+    <span class="logout-icon">⎗</span>
+    <span>Cerrar Sesión</span>
+  </button>
+
+</nav>

@@ -1,0 +1,22 @@
+<h1>Sistema de Estacionamiento</h1>
+
+<div class="formulario">
+
+<label>Cliente</label>
+<input type="text" [(ngModel)]="registro.cliente">
+
+<label>Modelo</label>
+<input type="text" [(ngModel)]="registro.modelo">
+
+<label>Color</label>
+<input type="text" [(ngModel)]="registro.color">
+
+<label>Placa</label>
+<input type="text" [(ngModel)]="registro.placa">
+
+<label>Cajon</label>
+<input type="number" [(ngModel)]="registro.cajon">
+
+<button (click)="crearRegistro()">Registrar Vehiculo</button>
+
+</div>

@@ -1,0 +1,212 @@
+/* ======= DATATABLE PREMIUM ======== */
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.table-row {
+  transition: all 0.2s ease;
+}
+
+.table-row:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.fw-bold { font-weight: 600; color: white; }
+.text-neon { color: var(--accent-blue); font-weight: 800; letter-spacing: 1px; }
+.text-sm { font-size: 0.9rem; color: var(--text-muted); }
+
+/* ======= BOTONES SALIDA ======== */
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text-main);
+  box-shadow: none;
+}
+.btn-outline:hover {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-yellow {
+  background: var(--accent-yellow);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+.btn-yellow:hover:not(:disabled) {
+  background: #d97706; /* Amber 600 */
+}
+
+.btn-green {
+  background: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green-glow);
+}
+.btn-green:hover:not(:disabled) {
+  background: #059669; /* Emerald 600 */
+}
+
+.btn-red {
+  background: var(--accent-red);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+.btn-red:hover:not(:disabled) {
+  background: #dc2626; /* Red 600 */
+}
+
+/* ======= BADGE ======== */
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.badge.estacionado {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--accent-yellow);
+  border: 1px solid var(--accent-yellow);
+}
+
+/* ======= MODAL DE COBRO (TICKET) ======== */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  width: 400px;
+  max-width: 90%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ticket-header {
+  padding: 25px 30px;
+  background: rgba(16, 185, 129, 0.1);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  text-align: center;
+}
+
+.ticket-body {
+  padding: 30px;
+}
+
+.flex-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mt-2 { margin-top: 10px; }
+.mt-3 { margin-top: 20px; }
+
+.total-price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-green);
+  text-shadow: 0 0 15px var(--accent-green-glow);
+}
+
+.payment-box {
+  background: rgba(0,0,0,0.3);
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 25px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.input-prefix {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  background: var(--bg-input);
+  border-radius: 8px;
+  border: var(--border-glass);
+}
+
+.input-prefix span {
+  padding-left: 15px;
+  color: var(--accent-green);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.money-input {
+  border: none !important;
+  background: transparent !important;
+  font-size: 1.5rem !important;
+  font-weight: bold;
+  color: white !important;
+}
+
+.money-input:focus {
+  box-shadow: none !important;
+}
+
+.change-box {
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+.change-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.change-price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--accent-blue);
+}
+
+.ticket-footer {
+  padding: 20px 30px;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}

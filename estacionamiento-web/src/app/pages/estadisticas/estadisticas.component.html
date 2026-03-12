@@ -1,0 +1,61 @@
+<div class="glass-panel header-compact">
+  <h2 class="title-main">Estadísticas</h2>
+  <p class="subtitle-small">Rendimiento en tiempo real.</p>
+</div>
+
+<div class="panel">
+  <div class="glass-panel kpi-card border-green">
+    <h3>Total recaudado</h3>
+    <p class="dinero glow-green">{{ totalRecaudado | currency:'MXN' }}</p>
+  </div>
+
+  <div class="glass-panel kpi-card border-blue">
+    <h3>VEHICULOS "INGRESADOS"</h3>
+    <p class="cantidad glow-blue">{{ vehiculosIngresados }}</p>
+  </div>
+</div>
+
+<hr style="margin-top: 40px; margin-bottom: 30px; border-color: rgba(255,255,255,0.1);">
+
+<div class="glass-panel">
+  <h3 style="margin-top: 0; font-size: 1.5rem;">Historial de Auditoría Global</h3>
+  <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">
+    Registro inmutable de todas las operaciones históricas. Solo lectura.
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Teléfono</th>
+          <th>Cajón</th>
+          <th>Placa</th>
+          <th>Vehículo</th>
+          <th>Entrada</th>
+          <th>Salida</th>
+          <th>Estatus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let registro of historial" class="table-row" [ngClass]="{'fila-cobrada': registro.estado_registro === 'cobrado', 'fila-estacionada': registro.estado_registro === 'estacionado'}">
+          <td>{{ registro.nombre_cliente || 'N/A' }}</td>
+          <td>{{ registro.telefono_cliente || '-' }}</td>
+          <td><h3 style="margin: 0;">#{{ registro.numero_cajon }}</h3></td>
+          <td class="text-neon">{{ registro.placa }}</td>
+          <td style="color: var(--text-muted);">{{ registro.tipo }} {{ registro.modelo }} <br><span style="font-size: 0.8rem;">{{ registro.color }}</span></td>
+          <td class="text-sm">{{ registro.hora_entrada | date:'shortTime' }}</td>
+          <td class="text-sm">
+            <span *ngIf="registro.hora_salida">{{ registro.hora_salida | date:'shortTime' }}</span>
+            <span *ngIf="!registro.hora_salida" style="color: var(--accent-yellow);">Calculando...</span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="registro.estado_registro">
+              {{ registro.estado_registro | uppercase }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

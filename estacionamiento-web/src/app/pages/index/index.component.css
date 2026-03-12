@@ -1,0 +1,188 @@
+
+.jupiter-neon-wrapper {
+  position: relative;
+  min-height: calc(100vh - 120px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+/* --- Dynamic Background --- */
+.bg-blur {
+  position: absolute;
+  filter: blur(80px);
+  border-radius: 50%;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-bg 20s infinite alternate ease-in-out;
+}
+
+.blur-1 { width: 400px; height: 400px; background: var(--accent-blue); top: -100px; right: -100px; }
+.blur-2 { width: 350px; height: 350px; background: var(--accent-red); bottom: -50px; left: -100px; animation-delay: -5s; }
+.blur-3 { width: 300px; height: 300px; background: var(--accent-yellow); top: 50%; left: 50%; animation-delay: -10s; }
+
+@keyframes float-bg {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 100px) scale(1.1); }
+}
+
+/* --- Hero Content --- */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px;
+}
+
+.main-panel {
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.brand-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 100px;
+  color: var(--accent-blue);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.pulsate {
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.main-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.neon-text {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(to right, #fff, var(--accent-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.5));
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+}
+
+/* --- Action Grid --- */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.neon-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  transition: transform 0.4s ease;
+}
+
+.card-body h3 {
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.card-body p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+}
+
+/* Hover States Card */
+.neon-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.neon-card:hover .card-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.card-blue:hover { border-color: var(--accent-blue); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2); }
+.card-green:hover { border-color: var(--accent-green); box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2); }
+.card-yellow:hover { border-color: var(--accent-yellow); box-shadow: 0 10px 30px rgba(245, 158, 11, 0.2); }
+
+/* --- Decorative Elements --- */
+.deco-line {
+  position: absolute;
+  background: linear-gradient(to right, transparent, rgba(0, 212, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+.line-v { width: 1px; height: 100%; left: 15%; top: 0; background: linear-gradient(to bottom, transparent, rgba(0, 212, 255, 0.1), transparent); }
+.line-h { height: 1px; width: 100%; top: 25%; left: 0; }
+
+/* --- Animations --- */
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .neon-text { font-size: 2.2rem; }
+  .main-panel { padding: 40px 20px; }
+  .action-grid { grid-template-columns: 1fr; }
+}

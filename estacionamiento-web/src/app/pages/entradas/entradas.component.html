@@ -1,0 +1,111 @@
+<div class="layout-split compact-view">
+  
+  <!-- Left Column: The Form -->
+  <div class="form-side glow-box">
+    <div class="form-header">
+      <h2 class="compact-title">Nuevo Ticket</h2>
+      <p class="subtitle-tiny">Completa los campos para asignar un cajón.</p>
+    </div>
+    
+    <div class="formulario">
+      
+      <!-- Row 1: Cliente -->
+      <div class="form-group-row">
+        <div class="form-group">
+          <label>Cliente</label>
+          <input type="text" [(ngModel)]="entrada.cliente.nombre" placeholder="Nombre">
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="text" [(ngModel)]="entrada.cliente.telefono" placeholder="477-9080927">
+        </div>
+      </div>
+
+      <!-- Row 2: Vehiculo A -->
+      <div class="form-group-row">
+        <div class="form-group">
+          <label>Placa 🚗</label>
+          <input type="text" [(ngModel)]="entrada.vehiculo.placa" placeholder="ABC-123">
+        </div>
+        <div class="form-group">
+          <label>Tipo</label>
+          <input type="text" [(ngModel)]="entrada.vehiculo.tipo" placeholder="Auto/Moto">
+        </div>
+      </div>
+
+      <!-- Row 3: Vehiculo B -->
+      <div class="form-group-row">
+        <div class="form-group">
+          <label>Modelo</label>
+          <input type="text" [(ngModel)]="entrada.vehiculo.modelo" placeholder="Modelo">
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <input type="text" [(ngModel)]="entrada.vehiculo.color" placeholder="Color">
+        </div>
+      </div>
+
+      <!-- Row 4: Asignacion y Boton (Merged for vertical space) -->
+      <div class="form-group-row align-end">
+        <div class="form-group" style="flex: 0.5;">
+          <label>Cajón #</label>
+          <input type="number" [(ngModel)]="entrada.cajon_id" placeholder="1" style="font-size: 1.2rem; font-weight: 800; text-align: center;">
+        </div>
+        <div class="form-group">
+          <button (click)="registrarEntrada()" class="btn-primary-compact">
+            Registrar Entrada
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Right Column: Parking Lot Map -->
+  <div class="visual-side">
+    <div class="map-container glass-panel">
+      <h3>Plano Arquitectónico</h3>
+      <div class="map-legend">
+        <span class="legend-item"><i class="dot free"></i> Libre</span>
+        <span class="legend-item"><i class="dot busy"></i> Ocupado</span>
+        <span class="legend-item"><i class="dot selected"></i> Selección</span>
+      </div>
+      
+      <div class="parking-lot">
+        <!-- Patio de Maniobras -->
+        <div class="maneuver-area">
+          <div class="maneuver-circle"></div>
+          <span class="architectural-label">PATIO DE MANIOBRAS</span>
+        </div>
+
+        <!-- Caseta de Cobro -->
+        <div class="caseta-cobro">
+          <div class="caseta-box">
+             <span class="caseta-text">CASETA DE COBRO</span>
+          </div>
+        </div>
+
+        <!-- Entrance / Exit clearly placed -->
+        <div class="access-point">
+          <span class="access-label">ENTRADA / SALIDA ↑↓</span>
+        </div>
+
+        <!-- Cajones -->
+        <div *ngFor="let cajon of cajones" 
+             class="cajon" 
+             [style.left.px]="cajon.x" 
+             [style.top.px]="cajon.y"
+             [style.transform]="'rotate(' + cajon.rot + 'deg)'"
+             [class.ocupado]="ocupados.includes(cajon.id)"
+             [class.seleccionado]="entrada.cajon_id === cajon.id.toString()"
+             (click)="seleccionarCajon(cajon.id)">
+          <span class="cajon-number" [style.transform]="'rotate(' + cajon.labelRot + 'deg)'">
+            {{cajon.label}}
+          </span>
+          <div class="car-icon" *ngIf="ocupados.includes(cajon.id)">🚗</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

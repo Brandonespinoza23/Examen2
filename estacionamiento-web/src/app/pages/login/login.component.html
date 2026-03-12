@@ -1,0 +1,71 @@
+<div class="login-wrapper">
+  <!-- Dynamic Background Image -->
+  <div class="bg-overlay"></div>
+  
+  <div class="login-container glass-panel fade-in">
+    <div class="brand-section pulsate">
+      <span class="neon-text-blue">SISTEMA</span>
+      <span class="neon-text-purple">NOVA</span>
+    </div>
+
+    <h2 class="title">{{ isLogin ? 'Bienvenido de Nuevo' : 'Crear Cuenta' }}</h2>
+    <p class="subtitle">{{ isLogin ? 'Ingresa tus credenciales para continuar.' : 'Registra un nuevo usuario en el sistema.' }}</p>
+
+    <!-- Error/Success Messages -->
+    <div *ngIf="errorMsg" class="alert alert-error">{{ errorMsg }}</div>
+    <div *ngIf="successMsg" class="alert alert-success">{{ successMsg }}</div>
+
+    <form (ngSubmit)="isLogin ? onLogin() : onRegister()" #loginForm="ngForm">
+      
+      <!-- Shared Fields -->
+      <div class="form-group" *ngIf="!isLogin">
+        <label>Nombre Completo</label>
+        <div class="input-wrapper">
+          <i class="icon">👤</i>
+          <input type="text" name="nombre" [(ngModel)]="registerData.nombre" placeholder="Ej. Juan Pérez" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Usuario</label>
+        <div class="input-wrapper">
+          <i class="icon">📧</i>
+          <!-- Login User Input -->
+          <input *ngIf="isLogin" type="text" name="usuarioLogin" [(ngModel)]="loginData.usuario" placeholder="usuario123" required>
+          <!-- Register User Input -->
+          <input *ngIf="!isLogin" type="text" name="usuarioRegister" [(ngModel)]="registerData.usuario" placeholder="usuario123" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña</label>
+        <div class="input-wrapper">
+          <i class="icon">🔒</i>
+          <!-- Login Password Input -->
+          <input *ngIf="isLogin" type="password" name="passwordLogin" [(ngModel)]="loginData.password" placeholder="••••••••" required>
+          <!-- Register Password Input -->
+          <input *ngIf="!isLogin" type="password" name="passwordRegister" [(ngModel)]="registerData.password" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="!isLogin">
+        <label>Confirmar Contraseña</label>
+        <div class="input-wrapper">
+          <i class="icon">🛡️</i>
+          <input type="password" name="confirmPassword" [(ngModel)]="registerData.confirmPassword" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary-neon">
+        {{ isLogin ? 'Iniciar Sesión' : 'Registrar Cuenta' }}
+      </button>
+
+    </form>
+
+    <div class="footer-links">
+      <p>{{ isLogin ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?' }} 
+        <a (click)="toggleMode()" class="toggle-link">{{ isLogin ? 'Regístrate aquí' : 'Inicia sesión' }}</a>
+      </p>
+    </div>
+  </div>
+</div>

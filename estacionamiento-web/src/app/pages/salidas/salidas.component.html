@@ -1,0 +1,122 @@
+<div class="glass-panel" style="margin-bottom: 40px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Autos Estacionados</h2>
+    <span class="badge estacionado" style="font-size: 1rem;">Mostrando cobros pendientes</span>
+  </div>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Teléfono</th>
+          <th>Placa</th>
+          <th>Tipo</th>
+          <th>Modelo</th>
+          <th>Color</th>
+          <th>Cajón</th>
+          <th>Hora Entrada</th>
+          <th>Hora Salida</th>
+          <th style="min-width: 250px;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Fila Vacía si no hay registros -->
+        <tr *ngIf="autos.length === 0">
+          <td colspan="10" style="padding: 30px; color: var(--text-muted);">No hay vehículos estacionados actualmente.</td>
+        </tr>
+
+        <tr *ngFor="let auto of autos" class="table-row">
+          <!-- MODO NORMAL -->
+          <ng-container *ngIf="editableId !== auto.id_registro">
+            <td class="fw-bold">{{auto.nombre_cliente}}</td>
+            <td>{{auto.telefono_cliente}}</td>
+            <td class="text-neon">{{auto.placa}}</td>
+            <td>{{auto.tipo}}</td>
+            <td>{{auto.modelo}}</td>
+            <td>{{auto.color}}</td>
+            <td><h3>#{{auto.numero_cajon}}</h3></td>
+            <td class="text-sm">{{auto.hora_entrada | date:'shortTime'}}</td>
+            <td class="text-sm">
+              <span *ngIf="auto.hora_salida" style="color: var(--accent-red);">{{auto.hora_salida | date:'shortTime'}}</span>
+              <span *ngIf="!auto.hora_salida" style="color: var(--accent-yellow);">En curso</span>
+            </td>
+            <td class="actions-cell">
+              <button class="btn-sm btn-outline" (click)="activarEdicion(auto)">Editar</button>
+              <button class="btn-sm btn-yellow" (click)="darSalida(auto)" [disabled]="auto.hora_salida">Salida</button>
+              <button class="btn-sm btn-green" (click)="abrirModalCobro(auto)" [disabled]="!auto.hora_salida">Cobrar</button>
+            </td>
+          </ng-container>
+
+          <!-- MODO EDICIÓN EN LÍNEA -->
+          <ng-container *ngIf="editableId === auto.id_registro">
+            <td><input type="text" [(ngModel)]="auto.nombre_cliente"></td>
+            <td><input type="text" [(ngModel)]="auto.telefono_cliente"></td>
+            <td><input type="text" [(ngModel)]="auto.placa"></td>
+            <td><input type="text" [(ngModel)]="auto.tipo"></td>
+            <td><input type="text" [(ngModel)]="auto.modelo"></td>
+            <td><input type="text" [(ngModel)]="auto.color"></td>
+            <td><h3>#{{auto.numero_cajon}}</h3></td>
+            <td class="text-sm">{{auto.hora_entrada | date:'shortTime'}}</td>
+            <td class="text-sm">
+              <span *ngIf="auto.hora_salida" style="color: var(--accent-red);">{{auto.hora_salida | date:'shortTime'}}</span>
+              <span *ngIf="!auto.hora_salida" style="color: var(--accent-yellow);">En curso</span>
+            </td>
+            <td class="actions-cell">
+              <button class="btn-sm btn-green" (click)="guardarModificacion(auto)">Guardar</button>
+              <button class="btn-sm btn-red" (click)="cancelarEdicion()">Cancelar</button>
+            </td>
+          </ng-container>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL CUBRIENDO LA PANTALLA -->
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal-content glass-panel" style="border: 1px solid var(--accent-green);">
+    
+    <div class="ticket-header">
+      <h3 style="color: var(--accent-green); font-size: 1.8rem; margin: 0;">Ticket de Salida</h3>
+      <p style="color: var(--text-muted); margin-top: 5px;">Placa: <b style="color: white;">{{ cobroActual?.placa }}</b> | Cajón: <b style="color: white;">#{{ cobroActual?.numero_cajon }}</b></p>
+    </div>
+    
+    <div class="ticket-body">
+      <div class="flex-row">
+        <span>Tiempo total redondeado:</span>
+        <span class="fw-bold">{{ cobroActual?.horas_cobradas }} Hora(s)</span>
+      </div>
+      <div class="flex-row mt-2" style="border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 15px;">
+        <span>Tarifa por Hora:</span>
+        <span class="text-muted">$15.00 MXN</span>
+      </div>
+      
+      <div class="flex-row mt-3">
+        <span style="font-size: 1.2rem;">Total a Pagar:</span>
+        <span class="total-price">${{ cobroActual?.total_a_pagar }} MXN</span>
+      </div>
+
+      <div class="payment-box">
+        <label>¿Monto Recibido del Cliente?</label>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="number" [(ngModel)]="cantidadRecibida" (ngModelChange)="calcularCambio()" placeholder="0.00" class="money-input">
+        </div>
+      </div>
+
+      <!-- Muestra el cambio solo si se pagó lo suficiente -->
+      <div class="change-box" *ngIf="cambioCalculado !== null" [ngClass]="{'show': cambioCalculado !== null}">
+        <span>Cambio a devolver:</span>
+        <span class="change-price">${{ cambioCalculado }} MXN</span>
+      </div>
+    </div>
+
+    <div class="ticket-footer">
+      <button class="btn-outline" style="width: 48%;" (click)="cerrarModal()">Cancelar</button>
+      <button class="btn-green" style="width: 48%;" (click)="confirmarCobro()" [disabled]="cambioCalculado === null">
+        Confirmar Pago
+      </button>
+    </div>
+  </div>
+</div>

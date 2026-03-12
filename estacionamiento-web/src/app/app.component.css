@@ -1,0 +1,7 @@
+.app-container {
+  padding-top: 65px; /* Reduced from 80px */
+  min-height: calc(100vh - 65px);
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
